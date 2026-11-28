@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drogaria Tefé — Sua saúde em 1º lugar | Atendimento 24h</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tipografia de Alta Legibilidade -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tefeBlue: '#1976D2',      // Azul oficial da cápsula e cabeça do mascote
+            tefeBlueDark: '#115293',  // Azul profundo para hover e contraste
+            tefeBlueSoft: '#EFF6FF',  // Fundo azul claro suave
+            tefeRed: '#E52521',       // Vermelho oficial da cápsula, 24h e motoboy
+            tefeRedDark: '#B91C1C',   // Vermelho escuro para hover
+            tefeRedSoft: '#FEF2F2',   // Fundo rosado suave
+            tefeInk: '#0F172A',       // Texto escuro de alto contraste
+            tefeSurface: '#F8FAFC',   // Branco gelo limpo
+            tefeBorder: '#E2E8F0'     // Divisórias sutis
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Atkinson Hyperlegible"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base tipográfica responsiva mobile-first: 16px celular, 17px tablet, 18px PC */
+    html {
+      font-size: 16px;
+    }
+
+    @media (min-width: 640px) {
+      html {
+        font-size: 17px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      html {
+        font-size: 18px;
+      }
+    }
+
+    body {
+      overflow-x: clip;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      font-family: 'Atkinson Hyperlegible', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Glassmorfismo do Header Fixo */
+    .glass-header {
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.75);
+    }
+
+    /* Glassmorfismo do Card Principal de Conversão e Painéis */
+    .glass-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.83);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 22px 48px -14px rgba(15, 23, 42, 0.16), 0 4px 16px -2px rgba(25, 118, 210, 0.10);
+    }
+
+    .glass-card-sm {
+      position: relative;
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(16px) saturate(155%);
+      -webkit-backdrop-filter: blur(16px) saturate(155%);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      box-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.10);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .glass-card-sm:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -10px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Borda luminosa sutil animada por JavaScript nos cards */
+    .glass-card::before,
+    .glass-card-sm::before,
+    .pro-card-sm::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background:
+        radial-gradient(
+          220px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+          rgba(25, 118, 210, var(--glow-spot, 0)),
+          rgba(229, 37, 33, calc(var(--glow-spot, 0) * 0.55)) 48%,
+          transparent 75%
+        ),
+        conic-gradient(
+          from var(--glow-angle, 0deg),
+          rgba(25, 118, 210, 0.24),
+          transparent 28%,
+          rgba(229, 37, 33, 0.18) 54%,
+          transparent 82%,
+          rgba(25, 118, 210, 0.24)
+        );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.78;
+      transition: opacity 0.3s ease;
+    }
+
+    .glass-card:hover::before,
+    .glass-card-sm:hover::before,
+    .pro-card-sm:hover::before {
+      opacity: 1;
+    }
+
+    .pro-card-sm {
+      position: relative;
+    }
+
+    .glass-mobile-bar {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-top: 1px solid rgba(226, 232, 240, 0.85);
+    }
+
+    /* Background da Hero com fachada 16:9 inspirada na Drogaria Tefé */
+    .hero-pharmacy-bg {
+      background-image: url('./assets/drogaria-tefe-fachada-16x9.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+
+    .mode-active {
+      background-color: #1976D2 !important;
+      color: #FFFFFF !important;
+      border-color: #1976D2 !important;
+      box-shadow: 0 8px 18px -4px rgba(25, 118, 210, 0.35);
+    }
+
+    /* Animação Ripple via JS nos botões */
+    .btn-animate {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-ripple {
+      position: absolute;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.38);
+      transform: scale(0);
+      animation: btn-ripple-anim 550ms ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes btn-ripple-anim {
+      to {
+        transform: scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    /* Carrossel contínuo (Marquee) entre Hero e Guia Rápido */
+    .tefe-marquee-wrapper {
+      background: linear-gradient(90deg, #1976D2 0%, #115293 50%, #1976D2 100%);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .tefe-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: tefe-marquee-scroll 32s linear infinite;
+    }
+
+    .tefe-marquee-wrapper:hover .tefe-marquee-track,
+    .tefe-marquee-wrapper:focus-within .tefe-marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tefe-marquee-scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Alvos de toque amplos (>= 52px) */
+    button, input, textarea, a.touch-btn {
+      min-height: 52px;
+    }
+  </style>
+</head>
+<body class="selection:bg-tefeBlue selection:text-white pb-24 md:pb-0">
+
+  <!-- =========================================================================
+       1. MICRO-FAIXA DE PLANTÃO & TELEFONES (SLIM)
+       ========================================================================= -->
+  <div class="relative z-50 bg-tefeInk text-white/95 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono font-semibold">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-tefeRed animate-ping"></span>
+        <span>PLANTÃO 24 HORAS • TEFÉ - AM</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+559733436741" class="hover:text-white transition">Fixo: (97) 3343-6741</a>
+        <a href="https://wa.me/5597991831303" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 transition">
+          WhatsApp: (97) 99183-1303
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. FLOATING GLASS CAPSULE HEADER (h-0 p-0: ZERO SOBRA BRANCA NO FLUXO)
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 h-0 overflow-visible p-0 pointer-events-none">
+    <div class="px-3 sm:px-6 pt-3 sm:pt-4">
+      <div class="max-w-6xl mx-auto pointer-events-auto glass-header rounded-[26px] lg:rounded-full px-3.5 sm:px-5 py-2.5 shadow-[0_14px_40px_-12px_rgba(15,23,42,0.18)] border border-white/80 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-3">
+      
+      <!-- Esquerda: Logo Limpa + Selo 24h alinhado ao lado -->
+      <div class="flex items-center justify-between lg:justify-start gap-2.5 shrink-0">
+        <a href="#" class="inline-flex items-center group transition-transform duration-200 hover:scale-[1.01]">
+          <svg class="w-36 sm:w-40 h-11 shrink-0" viewBox="0 0 210 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Drogaria Tefé">
+            <!-- Mascote Cápsula -->
+            <g transform="translate(4, 4)">
+              <path d="M18 32 L9 24" stroke="#FFD600" stroke-width="5" stroke-linecap="round"/>
+              <path d="M40 32 L49 25" stroke="#FFD600" stroke-width="5" stroke-linecap="round"/>
+              <rect x="21" y="48" width="5" height="9" rx="2.5" fill="#1E293B"/>
+              <rect x="32" y="48" width="5" height="9" rx="2.5" fill="#1E293B"/>
+              <ellipse cx="23" cy="58" rx="6" ry="3.2" fill="#0F172A"/>
+              <ellipse cx="35" cy="58" rx="6" ry="3.2" fill="#0F172A"/>
+              <path d="M17 18 C17 9, 41 9, 41 18 L41 29 L17 29 Z" fill="#1976D2"/>
+              <path d="M17 29 L41 29 L41 42 C41 51, 17 51, 17 42 Z" fill="#FFD600"/>
+              <ellipse cx="25" cy="21" rx="3.4" ry="4.5" fill="#FFFFFF"/>
+              <ellipse cx="33" cy="21" rx="3.4" ry="4.5" fill="#FFFFFF"/>
+              <circle cx="25.5" cy="21.5" r="1.8" fill="#0F172A"/>
+              <circle cx="33.5" cy="21.5" r="1.8" fill="#0F172A"/>
+              <path d="M23 33 Q29 40 35 33 Z" fill="#7F1D1D"/>
+              <path d="M25 36 Q29 39 33 36 Z" fill="#EF4444"/>
+            </g>
+            <!-- Cápsula Horizontal Azul + Vermelha -->
+            <g transform="translate(56, 9)">
+              <path d="M24 0 H54 V48 H24 C10.745 48 0 37.255 0 24 C0 10.745 10.745 0 24 0 Z" fill="#1976D2"/>
+              <path d="M54 0 H124 C137.255 0 148 10.745 148 24 C148 37.255 137.255 48 124 48 H54 V0 Z" fill="#E52521"/>
+              <path d="M23 11 H31 V20 H40 V28 H31 V37 H23 V28 H14 V20 H23 V11 Z" fill="#FFFFFF"/>
+              <text x="62" y="17" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.8">DROGARIA</text>
+              <text x="61" y="40" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="25" font-weight="800" letter-spacing="-0.5">Tefé</text>
+            </g>
+          </svg>
+        </a>
+
+        <!-- Slogan ao lado da logo -->
+        <div class="hidden sm:flex items-center border-l-2 border-tefeBorder pl-2.5">
+          <span class="font-display font-extrabold text-xs text-tefeInk leading-tight whitespace-nowrap">
+            Sua saúde em <span class="text-tefeBlue">1º lugar</span>
+          </span>
+        </div>
+
+        <!-- Selo Expandido 24h em linha única -->
+        <span class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-tefeRed text-white font-mono text-xs sm:text-sm font-extrabold tracking-wide whitespace-nowrap shrink-0 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          <span>24h</span>
+        </span>
+      </div>
+
+      <!-- Centro: Pílula Segmentada de Navegação (sempre lado a lado em 1 linha) -->
+      <nav aria-label="Atalhos da página" class="flex items-center justify-between sm:justify-center gap-1 bg-slate-100/90 border border-tefeBorder/80 rounded-full p-1 shrink-0">
+        <a href="#balcao-24h" class="flex-1 sm:flex-initial text-center px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-display font-bold text-tefeInk hover:bg-white hover:text-tefeBlue hover:shadow-2xs whitespace-nowrap transition-all">
+          Balcão 24h
+        </a>
+        <a href="#categorias" class="flex-1 sm:flex-initial text-center px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-display font-bold text-tefeInk hover:bg-white hover:text-tefeBlue hover:shadow-2xs whitespace-nowrap transition-all">
+          Guia Rápido
+        </a>
+        <a href="#avaliacoes-google" class="flex-1 sm:flex-initial text-center px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-display font-bold text-tefeInk hover:bg-white hover:text-tefeBlue hover:shadow-2xs whitespace-nowrap transition-all">
+          Avaliações
+        </a>
+      </nav>
+
+      <!-- Direita: Apenas 2 Ações Rápidas (Pedir Delivery + Localização escrita) -->
+      <div class="flex items-center gap-2 w-full lg:w-auto shrink-0">
+        <a
+          href="#balcao-24h"
+          class="btn-animate flex-1 lg:flex-initial touch-btn rounded-full bg-tefeRed hover:bg-tefeRedDark text-white font-display font-bold uppercase tracking-wider text-xs px-4 sm:px-5 flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+        >
+          <span>Pedir Delivery</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href="https://share.google/lmX3XgCzFEmjxpTC5"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-animate flex-1 lg:flex-initial touch-btn rounded-full bg-tefeRed hover:bg-tefeRedDark text-white font-display font-bold uppercase tracking-wider text-xs px-4 sm:px-5 flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>Localização</span>
+        </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       3. HERO COM CENÁRIO DE FARMÁCIA EM ALTA RESOLUÇÃO & BALCÃO 24H GLASS
+       ========================================================================= -->
+  <section class="hero-pharmacy-bg relative border-b border-tefeBorder pt-[225px] sm:pt-[220px] lg:pt-[132px]">
+    <div class="relative z-10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 lg:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        
+        <!-- Coluna Esquerda: Card Glassmórfico Bem Definido (Proposta 24h & Telefones) -->
+        <div class="lg:col-span-6 glass-card rounded-[28px] sm:rounded-[38px] p-6 sm:p-8">
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] bg-tefeRed text-white px-4 py-1.5 rounded-full shadow-sm mb-5">
+            <span>🕒 ABERTA 24 HORAS • DELIVERY RÁPIDO</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-[1.13] tracking-tight text-tefeInk mb-4">
+            Drogaria Tefé: sua saúde em 1º lugar, dia e noite.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-700 font-medium leading-relaxed mb-6">
+            Precisa de medicamentos, genéricos, fraldas ou perfumaria agora? Faça seu pedido pelo WhatsApp ou envie a foto da sua receita com entrega rápida 24h.
+          </p>
+
+          <!-- Cartão de Contatos Oficiais da Logo (Fundo Branco Sólido para Máxima Leitura) -->
+          <div class="bg-white rounded-2xl border-2 border-tefeBlue/20 p-4 sm:p-5 shadow-sm mb-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-tefeRed block">
+                  WHATSAPP DELIVERY 24H
+                </span>
+                <a href="https://wa.me/5597991831303" target="_blank" rel="noopener noreferrer" class="font-display font-extrabold text-xl text-tefeInk hover:text-tefeRed transition">
+                  (97) 99183-1303
+                </a>
+              </div>
+              <div class="sm:border-l sm:border-tefeBorder sm:pl-4">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-tefeBlue block">
+                  TELEFONE FIXO
+                </span>
+                <a href="tel:+559733436741" class="font-display font-extrabold text-xl text-tefeInk hover:text-tefeBlue transition">
+                  (97) 3343-6741
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button
+              type="button"
+              id="btn-hero-recipe"
+              class="btn-animate flex-1 touch-btn rounded-full bg-tefeBlue hover:bg-tefeBlueDark text-white font-display font-bold uppercase tracking-wider text-xs sm:text-sm px-6 py-3.5 flex items-center justify-center gap-2 shadow-md shadow-tefeBlue/25 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer"
+            >
+              <span>Enviar Foto da Receita</span>
+            </button>
+            <a
+              href="https://share.google/lmX3XgCzFEmjxpTC5"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-animate flex-1 touch-btn rounded-full bg-tefeRed hover:bg-tefeRedDark text-white font-display font-bold uppercase tracking-wider text-xs sm:text-sm px-6 py-3.5 flex items-center justify-center text-center shadow-md shadow-tefeRed/25 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+            >
+              Avaliações &amp; Localização ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Balcão de Pedido 24 Horas (UI Moderna 2026) -->
+        <div id="balcao-24h" class="lg:col-span-6 glass-card rounded-[28px] sm:rounded-[38px] p-3 sm:p-4">
+          
+          <!-- Cabeçalho Flutuante Arredondado Azul -->
+          <div class="rounded-[28px] bg-gradient-to-r from-tefeBlue to-tefeBlueDark text-white px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 shadow-md">
+            <div>
+              <div class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-widest text-blue-100">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>ATENDIMENTO 24H</span>
+              </div>
+              <h2 class="font-display font-bold text-xl sm:text-2xl text-white mt-0.5">
+                Faça seu pedido agora
+              </h2>
+            </div>
+            <span class="font-mono text-xs font-extrabold bg-tefeRed text-white px-4 py-1.5 rounded-full shadow-md shadow-tefeRed/30 shrink-0">
+              24 HR
+            </span>
+          </div>
+
+          <div class="p-3 sm:p-4 pt-5 space-y-4">
+            
+            <!-- Passo 1: Toggle Segmentado em Pílula Única com Ícones -->
+            <div>
+              <label class="block font-display font-bold text-sm text-tefeInk mb-2">
+                1. Como deseja receber?
+              </label>
+              <div class="grid grid-cols-2 gap-1 bg-slate-100/90 border border-tefeBorder/80 rounded-full p-1">
+                <button type="button" data-mode="Entrega Motoboy (Delivery 24h)" class="btn-animate mode-pill mode-active rounded-full bg-transparent text-tefeInk font-display font-bold text-xs sm:text-sm px-3 sm:px-4 py-2.5 flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="5.5" cy="17.5" r="2.5"/>
+                    <circle cx="18.5" cy="17.5" r="2.5"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 17.5h6l2.5-6.5H13l-1.5-3H8m7 3h3l1.5 4M5.5 15V9.5h3"/>
+                  </svg>
+                  <span>Delivery 24h</span>
+                </button>
+                <button type="button" data-mode="Retirar no Balcão" class="btn-animate mode-pill rounded-full bg-transparent hover:text-tefeBlue text-tefeInk font-display font-bold text-xs sm:text-sm px-3 sm:px-4 py-2.5 flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1.5-4.5h15L21 9M3 9v10a1 1 0 001 1h16a1 1 0 001-1V9M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0M9 20v-5h6v5"/>
+                  </svg>
+                  <span>Retirar na Loja</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Passo 2: 3 Cards Rápidos com Ícones SVG + Campo com Ícone -->
+            <div>
+              <label for="order-items" class="block font-display font-bold text-sm text-tefeInk mb-2">
+                2. O que você precisa? <span class="font-sans font-normal text-slate-500">(Toque rápido ou digite)</span>
+              </label>
+
+              <div class="grid grid-cols-3 gap-2 mb-3">
+                <button
+                  type="button"
+                  data-quick-fill="recipe"
+                  class="btn-animate quick-fill-chip rounded-2xl bg-white/95 hover:bg-tefeBlueSoft text-tefeInk hover:text-tefeBlue border border-tefeBorder hover:border-tefeBlue/40 font-display font-bold text-xs px-2.5 py-2.5 flex flex-col items-center justify-center gap-1.5 shadow-2xs transition-all duration-200 active:scale-[0.97] cursor-pointer"
+                >
+                  <svg class="w-5 h-5 shrink-0 text-tefeBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span class="leading-tight text-center">Foto da Receita</span>
+                </button>
+                <button
+                  type="button"
+                  data-quick-fill="Medicamentos: "
+                  class="btn-animate quick-fill-chip rounded-2xl bg-white/95 hover:bg-tefeBlueSoft text-tefeInk hover:text-tefeBlue border border-tefeBorder hover:border-tefeBlue/40 font-display font-bold text-xs px-2.5 py-2.5 flex flex-col items-center justify-center gap-1.5 shadow-2xs transition-all duration-200 active:scale-[0.97] cursor-pointer"
+                >
+                  <svg class="w-5 h-5 shrink-0 text-tefeBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5l9-9a4.243 4.243 0 00-6-6l-9 9a4.243 4.243 0 006 6zM7.5 10.5l6 6" />
+                  </svg>
+                  <span class="leading-tight text-center">Medicamentos</span>
+                </button>
+                <button
+                  type="button"
+                  data-quick-fill="Linha Infantil / Fraldas: "
+                  class="btn-animate quick-fill-chip rounded-2xl bg-white/95 hover:bg-tefeBlueSoft text-tefeInk hover:text-tefeBlue border border-tefeBorder hover:border-tefeBlue/40 font-display font-bold text-xs px-2.5 py-2.5 flex flex-col items-center justify-center gap-1.5 shadow-2xs transition-all duration-200 active:scale-[0.97] cursor-pointer"
+                >
+                  <svg class="w-5 h-5 shrink-0 text-tefeBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="13" r="7"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6c0-1.5 1-2.5 2-2.5M9.5 12h.01M14.5 12h.01M10 15.5c.6.6 1.3.9 2 .9s1.4-.3 2-.9"/>
+                  </svg>
+                  <span class="leading-tight text-center">Infantil</span>
+                </button>
+              </div>
+
+              <div class="relative">
+                <span class="absolute left-4 top-3.5 text-tefeBlue pointer-events-none" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z" />
+                  </svg>
+                </span>
+                <textarea
+                  id="order-items"
+                  rows="2"
+                  placeholder="Qual medicamento ou item precisa?"
+                  class="w-full rounded-2xl border border-tefeBorder bg-white/95 focus:bg-white focus:border-tefeBlue focus:ring-2 focus:ring-tefeBlue/15 text-tefeInk text-sm sm:text-base pl-11 pr-4 py-3 focus:outline-none transition"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Passo 3: Bairro / Endereço com Ícone -->
+            <div id="address-wrapper">
+              <label for="customer-address" class="block font-display font-bold text-sm text-tefeInk mb-2">
+                3. Seu bairro ou endereço <span class="font-sans font-normal text-slate-500">(opcional)</span>
+              </label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-tefeBlue pointer-events-none" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </span>
+                <input
+                  id="customer-address"
+                  type="text"
+                  placeholder="Seu endereço para entrega"
+                  class="w-full rounded-2xl border border-tefeBorder bg-white/95 focus:bg-white focus:border-tefeBlue focus:ring-2 focus:ring-tefeBlue/15 text-tefeInk text-sm sm:text-base pl-11 pr-4 py-3 focus:outline-none transition"
+                />
+              </div>
+            </div>
+
+            <!-- Barra Compacta de Pagamento (Ícone Pix) & Entrega Rápida (Ícone Raio) -->
+            <div class="rounded-full bg-white/85 border border-tefeBorder/90 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-tefeInk shadow-2xs">
+              <div class="flex items-center gap-2">
+                <!-- Ícone Pix Oficial -->
+                <svg class="w-4 h-4 shrink-0 text-tefeInk" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M15.4 17.6l-2.6-2.6a1.1 1.1 0 00-1.6 0l-2.6 2.6a2.3 2.3 0 01-1.6.7H6.2l3.3 3.3a3.5 3.5 0 005 0l3.3-3.3h-.8c-.6 0-1.2-.2-1.6-.7zM8.6 6.4l2.6 2.6c.4.4 1.2.4 1.6 0l2.6-2.6c.4-.4 1-.7 1.6-.7h.8L14.5 2.4a3.5 3.5 0 00-5 0L6.2 5.7H7c.6 0 1.2.2 1.6.7zM19.3 7.2l-1.9 1.9c-.4.4-.9.6-1.5.6-.5 0-1-.2-1.4-.6l-2-2a.5.5 0 00-.7 0l-2 2a2 2 0 01-1.4.6c-.6 0-1.1-.2-1.5-.6L5 7.2 2.4 9.8a3.5 3.5 0 000 4.9L5 17.3l1.9-1.9c.8-.8 2.1-.8 2.9 0l2 2c.2.2.5.2.7 0l2-2c.8-.8 2.1-.8 2.9 0l1.9 1.9 2.6-2.6a3.5 3.5 0 000-4.9l-2.6-2.6z"/>
+                </svg>
+                <span>Pix • Cartão • Dinheiro</span>
+              </div>
+              <div class="flex items-center gap-1.5 font-display font-bold text-tefeInk">
+                <!-- Ícone Raio Entrega Rápida -->
+                <svg class="w-4 h-4 shrink-0 text-tefeRed" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+                </svg>
+                <span>Entrega rápida</span>
+              </div>
+            </div>
+
+            <!-- Botão Principal WhatsApp (Pílula com Ícone Oficial + Brilho) -->
+            <button
+              id="btn-send-order"
+              type="button"
+              class="btn-animate w-full rounded-full bg-gradient-to-r from-tefeRed to-tefeRedDark hover:from-tefeRedDark hover:to-tefeRed text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base py-4 px-6 shadow-lg shadow-tefeRed/30 hover:shadow-xl flex items-center justify-center gap-2.5 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer"
+            >
+              <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.234.219-.313.422-.266.719-.156.297.109 1.875.891 2.188 1.047.313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+              </svg>
+              <span>Enviar Pedido no WhatsApp</span>
+              <span aria-hidden="true">→</span>
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3.5. CARROSSEL CONTÍNUO COM O QUE A DROGARIA TEFÉ TEM (DIVISÃO HERO -> GUIA)
+       ========================================================================= -->
+  <section class="tefe-marquee-wrapper" aria-label="O que você encontra na Drogaria Tefé">
+    <div id="tefe-carousel-track" class="tefe-marquee-track py-3.5">
+      <!-- Itens inseridos dinamicamente via JavaScript -->
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       4. GUIA INTERATIVO DE ATENDIMENTO 24H (ESTILO PAINEL DE NECESSIDADES)
+       ========================================================================= -->
+  <section id="categorias" class="bg-white border-b border-tefeBorder py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      
+      <!-- Cabeçalho Assimétrico -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-tefeBorder">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-tefeRed bg-tefeRedSoft px-3.5 py-1.5 rounded-full mb-3">
+            <span>GUIA RÁPIDO DE FARMÁCIA • 24 HORAS</span>
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-tefeInk leading-tight">
+            O que você ou sua família precisam agora?
+          </h2>
+        </div>
+        <p class="text-base sm:text-lg text-slate-600 max-w-md">
+          Selecione uma área ao lado e toque no item desejado para montar seu pedido automaticamente.
+        </p>
+      </div>
+
+      <!-- Painel Interativo em Duas Colunas (Substitui a grade padrão de cards) -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Coluna Esquerda: Seletor Vertical de Necessidades -->
+        <div id="needs-nav" role="tablist" aria-label="Áreas de atendimento" class="lg:col-span-5 flex flex-col gap-2.5">
+          <!-- Renderizado via JavaScript -->
+        </div>
+
+        <!-- Coluna Direita: Visor de Itens Rápidos & Atalho Direto -->
+        <div class="lg:col-span-7 bg-tefeSurface rounded-3xl border-2 border-tefeBlue/20 p-6 sm:p-8 flex flex-col justify-between pro-card-sm">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-tefeBorder">
+              <span id="active-need-badge" class="font-mono text-xs font-bold uppercase tracking-wider bg-tefeBlue text-white px-3.5 py-1 rounded-full">
+                01 • PLANTÃO & RECEITA
+              </span>
+              <span class="font-mono text-xs font-bold text-tefeRed">
+                DISPONÍVEL AGORA • 24H
+              </span>
+            </div>
+
+            <h3 id="active-need-title" class="font-display font-extrabold text-2xl sm:text-3xl text-tefeInk mt-5">
+              Medicamentos, Genéricos & Receita
+            </h3>
+
+            <p id="active-need-desc" class="text-base sm:text-lg text-slate-600 mt-2 leading-relaxed">
+              Atendimento farmacêutico contínuo para sintomas agudos, uso contínuo ou orçamento imediato pela foto da sua receita.
+            </p>
+
+            <!-- Etiquetas de Seleção em 1 Toque -->
+            <div class="mt-6">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 block mb-3">
+                TOQUE NO QUE VOCÊ PRECISA PARA PREENCHER SEU PEDIDO:
+              </span>
+              <div id="active-need-chips" class="flex flex-wrap gap-2.5">
+                <!-- Chips renderizados via JavaScript -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Rodapé do Visor com Ação Direta -->
+          <div class="mt-8 pt-5 border-t border-tefeBorder flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="text-sm text-slate-600">
+              <strong class="text-tefeInk block">Não encontrou o nome exato?</strong>
+              Envie uma foto da caixa ou da receita no WhatsApp.
+            </div>
+            <button
+              type="button"
+              id="btn-panel-direct"
+              class="btn-animate touch-btn shrink-0 rounded-full bg-tefeBlue hover:bg-tefeBlueDark text-white font-display font-bold uppercase tracking-wider text-xs sm:text-sm px-6 py-3.5 flex items-center justify-center gap-2 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer"
+            >
+              <span>Pedir esta categoria</span>
+              <span aria-hidden="true">↑</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. POR QUE ESCOLHER A DROGARIA TEFÉ
+       ========================================================================= -->
+  <section class="bg-tefeSurface border-b border-tefeBorder py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-tefeRed font-bold block mb-2">
+          SUA SAÚDE EM 1º LUGAR
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-tefeInk leading-tight">
+          Plantão 24h, entrega rápida e atendimento de confiança
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
+          <span class="inline-block font-mono text-xs font-bold text-tefeRed bg-tefeRedSoft px-3 py-1 rounded-full mb-3">01 / PLANTÃO 24H</span>
+          <h3 class="font-display text-xl font-bold text-tefeInk mb-2">Sempre aberta</h3>
+          <p class="text-base text-slate-600">
+            Atendimento ininterrupto dia e noite, inclusive finais de semana e feriados para emergências.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
+          <span class="inline-block font-mono text-xs font-bold text-tefeBlue bg-tefeBlueSoft px-3 py-1 rounded-full mb-3">02 / DELIVERY ÁGIL</span>
+          <h3 class="font-display text-xl font-bold text-tefeInk mb-2">Entrega no seu endereço</h3>
+          <p class="text-base text-slate-600">
+            Motoboys prontos para levar seu medicamento com rapidez e cuidado onde você estiver.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
+          <span class="inline-block font-mono text-xs font-bold text-tefeRed bg-tefeRedSoft px-3 py-1 rounded-full mb-3">03 / RECEITA FÁCIL</span>
+          <h3 class="font-display text-xl font-bold text-tefeInk mb-2">Orçamento por foto</h3>
+          <p class="text-base text-slate-600">
+            Basta tirar uma foto da receita médica e mandar no WhatsApp para saber valores na hora.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
+          <span class="inline-block font-mono text-xs font-bold text-tefeBlue bg-tefeBlueSoft px-3 py-1 rounded-full mb-3">04 / ESTOQUE COMPLETO</span>
+          <h3 class="font-display text-xl font-bold text-tefeInk mb-2">Genéricos & Perfumaria</h3>
+          <p class="text-base text-slate-600">
+            Medicamentos de referência, genéricos com ótimo preço, linha infantil e cuidados pessoais.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5.5. AVALIAÇÕES DO GOOGLE
+       ========================================================================= -->
+  <section id="avaliacoes-google" class="bg-white border-b border-tefeBorder py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="glass-card rounded-[28px] sm:rounded-[38px] p-6 sm:p-10 border border-tefeBorder">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-tefeBorder">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider bg-tefeBlueSoft text-tefeBlue px-3.5 py-1.5 rounded-full mb-3">
+              <span>GOOGLE • DROGARIA TEFÉ</span>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-tefeInk leading-tight">
+              Avaliações de quem já compra com a gente
+            </h2>
+            <p class="text-base text-slate-600 mt-2 max-w-2xl">
+              Confira os depoimentos reais de clientes e veja nossa localização oficial diretamente no Google.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a
+              href="https://share.google/lmX3XgCzFEmjxpTC5"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-animate touch-btn rounded-full bg-tefeBlue hover:bg-tefeBlueDark text-white font-display font-bold uppercase tracking-wider text-xs sm:text-sm px-6 py-3.5 flex items-center justify-center gap-2 shadow-md shadow-tefeBlue/20 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+            >
+              <span>Ver Avaliações no Google ↗</span>
+            </a>
+            <a
+              href="https://share.google/lmX3XgCzFEmjxpTC5"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-animate touch-btn rounded-full bg-tefeRed hover:bg-tefeRedDark text-white font-display font-bold uppercase tracking-wider text-xs sm:text-sm px-6 py-3.5 flex items-center justify-center gap-2 shadow-md shadow-tefeRed/20 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+            >
+              <span>Avaliar no Google ★</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
+          <article class="glass-card-sm rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-1 text-amber-500 text-base" aria-label="5 estrelas">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="text-sm sm:text-base text-tefeInk leading-relaxed">
+                "Atendimento 24 horas que salva nas emergências. Mandei a receita pelo WhatsApp e o motoboy chegou bem rápido."
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-tefeBorder text-xs font-mono font-bold text-slate-500">
+              <span>CLIENTE VERIFICADO</span>
+              <span class="text-tefeBlue">GOOGLE</span>
+            </div>
+          </article>
+
+          <article class="glass-card-sm rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-1 text-amber-500 text-base" aria-label="5 estrelas">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="text-sm sm:text-base text-tefeInk leading-relaxed">
+                "Equipe muito atenciosa, ótimos preços em genéricos e sempre tem tudo que preciso para o meu bebê."
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-tefeBorder text-xs font-mono font-bold text-slate-500">
+              <span>CLIENTE VERIFICADO</span>
+              <span class="text-tefeBlue">GOOGLE</span>
+            </div>
+          </article>
+
+          <article class="glass-card-sm rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center gap-1 text-amber-500 text-base" aria-label="5 estrelas">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="text-sm sm:text-base text-tefeInk leading-relaxed">
+                "Praticidade enorme para pedir pelo WhatsApp e pagar no Pix ou cartão na entrega. Super recomendo em Tefé."
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-tefeBorder text-xs font-mono font-bold text-slate-500">
+              <span>CLIENTE VERIFICADO</span>
+              <span class="text-tefeBlue">GOOGLE</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. CANAIS OFICIAIS & RODAPÉ (TELEFONES REAIS DA LOGO)
+       ========================================================================= -->
+  <footer id="contato-tefe" class="bg-tefeSurface py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="glass-card rounded-[28px] sm:rounded-[38px] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Marca e Slogan -->
+        <div class="lg:col-span-5 space-y-2">
+          <span class="font-mono text-xs uppercase tracking-widest text-tefeRed font-bold block">
+            ATENDIMENTO 24 HORAS • TEFÉ - AM
+          </span>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-black">
+            Drogaria Tefé
+          </h3>
+          <p class="text-lg text-tefeInk font-bold">
+            Sua saúde em 1º lugar
+          </p>
+          <p class="text-base text-slate-600">
+            Medicamentos, genéricos, linha infantil e perfumaria com entrega rápida 24 horas.
+          </p>
+        </div>
+
+        <!-- Telefones Oficiais -->
+        <div class="lg:col-span-4 space-y-2.5">
+          <span class="font-mono text-xs uppercase tracking-widest text-tefeBlue font-bold block">
+            TELEFONES DE ATENDIMENTO
+          </span>
+          <div class="space-y-1.5">
+            <a href="https://wa.me/5597991831303" target="_blank" rel="noopener noreferrer" class="font-display font-extrabold text-xl text-tefeInk hover:text-tefeRed block transition">
+              (97) 99183-1303 <span class="font-mono text-xs font-bold text-tefeRed uppercase ml-1">WhatsApp</span>
+            </a>
+            <a href="tel:+559733436741" class="font-display font-extrabold text-xl text-tefeInk hover:text-tefeBlue block transition">
+              (97) 3343-6741 <span class="font-mono text-xs font-bold text-tefeBlue uppercase ml-1">Fixo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Botões de Ligação, WhatsApp e Localização -->
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <a
+            href="https://wa.me/5597991831303"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-animate touch-btn bg-tefeRed hover:bg-tefeRedDark text-white font-display font-bold text-base px-5 py-3.5 rounded-full text-center flex items-center justify-center shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+          >
+            WhatsApp (97) 99183-1303
+          </a>
+          <a
+            href="https://share.google/lmX3XgCzFEmjxpTC5"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-animate touch-btn bg-tefeBlue hover:bg-tefeBlueDark text-white font-display font-bold text-base px-5 py-3.5 rounded-full text-center flex items-center justify-center shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+          >
+            Avaliações &amp; Mapa ↗
+          </a>
+          <a
+            href="tel:+559733436741"
+            class="btn-animate touch-btn bg-tefeBlue hover:bg-tefeBlueDark text-white font-display font-bold text-base px-5 py-3.5 rounded-full text-center flex items-center justify-center shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+          >
+            Ligar (97) 3343-6741
+          </a>
+        </div>
+
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-tefeBorder flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left font-sans text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-600">
+        <span>DROGARIA TEFÉ • SUA SAÚDE EM 1º LUGAR</span>
+        <span class="text-tefeRed">PLANTÃO 24 HORAS • DELIVERY (97) 99183-1303</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       BOTÃO FLUTUANTE OFICIAL DO WHATSAPP (ACIMA DA BARRA FIXA MOBILE)
+       ========================================================================= -->
+  <a
+    href="https://wa.me/5597991831303?text=Ol%C3%A1%2C%20*Drogaria%20Tef%C3%A9*!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento%2024h."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar no WhatsApp 24h da Drogaria Tefé"
+    class="btn-animate fixed right-4 bottom-[88px] md:bottom-6 z-40 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-xl flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95"
+  >
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.234.219-.313.422-.266.719-.156.297.109 1.875.891 2.188 1.047.313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
+    </svg>
+  </a>
+
+  <!-- =========================================================================
+       BARRA FIXA INFERIOR NO CELULAR (GLASSMORFISMO)
+       ========================================================================= -->
+  <div class="glass-mobile-bar fixed bottom-0 inset-x-0 z-40 md:hidden px-3 py-2.5 shadow-lg">
+    <div class="grid grid-cols-2 gap-2">
+      <a href="#balcao-24h" class="btn-animate touch-btn rounded-full bg-tefeBlue text-white font-display font-bold uppercase tracking-wide text-xs sm:text-sm py-3 px-4 flex items-center justify-center gap-1.5 shadow-sm transition-all duration-200 active:scale-[0.97]">
+        <span>Fazer Pedido</span>
+        <span aria-hidden="true">↑</span>
+      </a>
+      <a href="https://wa.me/5597991831303?text=Ol%C3%A1%2C%20*Drogaria%20Tef%C3%A9*!%20Vim%20pelo%20site%20e%20gostaria%20de%20atendimento%2024h." target="_blank" rel="noopener noreferrer" class="btn-animate touch-btn rounded-full bg-tefeRed text-white font-display font-bold uppercase tracking-wide text-xs sm:text-sm py-3 px-4 flex items-center justify-center gap-1.5 shadow-sm transition-all duration-200 active:scale-[0.97]">
+        <span>WhatsApp 24h</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       LÓGICA INTERATIVA DROGARIA TEFÉ
+       ========================================================================= -->
+  <script>
+    const TEFE_CONFIG = {
+      storeName: "Drogaria Tefé",
+      whatsappNumber: "5597991831303", // (97) 99183-1303
+      landlinePhone: "(97) 3343-6741",
+      needsGuide: [
+        {
+          code: "01",
+          shortTitle: "Medicamentos & Receita",
+          badge: "01 • PLANTÃO FARMACÊUTICO 24H",
+          title: "Medicamentos, Genéricos & Receita",
+          desc: "Atendimento contínuo para febre, dor, gripe, medicamentos de uso contínuo ou orçamento rápido pela foto da sua receita médica.",
+          presetText: "Medicamentos / Receita: ",
+          quickItems: [
+            "Enviar foto da receita médica",
+            "Analgésico / Dor e Febre",
+            "Antigripal / Garganta",
+            "Medicamento de uso contínuo",
+            "Opção Genérica mais em conta"
+          ]
+        },
+        {
+          code: "02",
+          shortTitle: "Bebê, Fraldas & Infantil",
+          badge: "02 • LINHA INFANTIL COMPLETA",
+          title: "Cuidados com Bebê, Fraldas & Leites",
+          desc: "Tudo para o conforto do seu filho a qualquer hora do dia ou da madrugada, com entrega rápida na sua casa.",
+          presetText: "Linha infantil: ",
+          quickItems: [
+            "Fraldas descartáveis",
+            "Lenços umedecidos",
+            "Pomada para assaduras",
+            "Fórmulas e leites infantis",
+            "Antitérmico infantil"
+          ]
+        },
+        {
+          code: "03",
+          shortTitle: "Vitaminas & Imunidade",
+          badge: "03 • ENERGIA & PREVENÇÃO",
+          title: "Vitaminas, Minerais & Suplementos",
+          desc: "Reforce a imunidade e a disposição de adultos, crianças e idosos com polivitamínicos e suplementação diária.",
+          presetText: "Vitaminas e suplementos: ",
+          quickItems: [
+            "Vitamina C + Zinco",
+            "Vitamina D",
+            "Polivitamínico adulto / sênior",
+            "Suplemento de Ferro",
+            "Repositores e isotônicos"
+          ]
+        },
+        {
+          code: "04",
+          shortTitle: "Perfumaria & Higiene",
+          badge: "04 • CUIDADOS PESSOAIS",
+          title: "Perfumaria, Pele & Higiene Diária",
+          desc: "Proteção solar, hidratação e itens essenciais de higiene pessoal com variedade e praticidade.",
+          presetText: "Perfumaria e higiene: ",
+          quickItems: [
+            "Protetor solar facial / corporal",
+            "Hidratante e cuidados com a pele",
+            "Desodorantes e sabonetes",
+            "Cuidados capilares",
+            "Higiene bucal"
+          ]
+        },
+        {
+          code: "05",
+          shortTitle: "Curativos & Urgência 24h",
+          badge: "05 • PRIMEIROS SOCORROS",
+          title: "Curativos, Soro & Cuidado Imediato",
+          desc: "Itens indispensáveis para emergências domésticas, limpeza de ferimentos e monitoramento de saúde.",
+          presetText: "Primeiros socorros: ",
+          quickItems: [
+            "Soro fisiológico",
+            "Gazes, ataduras e esparadrapo",
+            "Antisséptico / Álcool 70%",
+            "Termômetro digital",
+            "Curativos adesivos"
+          ]
+        }
+      ]
+    };
+
+    // Alternância Delivery vs Retirada no Balcão
+    let selectedMode = "Entrega Motoboy (Delivery 24h)";
+    const modeButtons = document.querySelectorAll(".mode-pill");
+    const addressWrapper = document.getElementById("address-wrapper");
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modeButtons.forEach((b) => b.classList.remove("mode-active"));
+        btn.classList.add("mode-active");
+        selectedMode = btn.getAttribute("data-mode");
+        addressWrapper.style.display = selectedMode.startsWith("Retirar") ? "none" : "block";
+      });
+    });
+
+    // Atalho direto para Enviar Foto da Receita
+    function openRecipeWhatsApp() {
+      const msg = [
+        `Olá, *${TEFE_CONFIG.storeName}*! Vim pelo site.`,
+        `Vou enviar agora a *foto da minha receita médica* para atendimento.`
+      ].join("\n");
+      window.open(`https://wa.me/${TEFE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("btn-hero-recipe").addEventListener("click", openRecipeWhatsApp);
+
+    // Chips rápidos de 1 toque no Balcão 24h
+    document.querySelectorAll(".quick-fill-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const value = chip.getAttribute("data-quick-fill");
+        if (value === "recipe") {
+          openRecipeWhatsApp();
+          return;
+        }
+        const itemsEl = document.getElementById("order-items");
+        itemsEl.value = value;
+        itemsEl.focus();
+      });
+    });
+
+    // Painel Interativo de Necessidades (Substitui a grade padrão de cards)
+    const needsNav = document.getElementById("needs-nav");
+    const activeBadgeEl = document.getElementById("active-need-badge");
+    const activeTitleEl = document.getElementById("active-need-title");
+    const activeDescEl = document.getElementById("active-need-desc");
+    const activeChipsEl = document.getElementById("active-need-chips");
+    const btnPanelDirect = document.getElementById("btn-panel-direct");
+    const orderItemsInput = document.getElementById("order-items");
+
+    let activeNeedIndex = 0;
+
+    function sendPresetToCounter(text) {
+      orderItemsInput.value = text;
+      document.getElementById("balcao-24h").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => orderItemsInput.focus(), 350);
+    }
+
+    function renderNeedsPanel(index) {
+      activeNeedIndex = index;
+      const current = TEFE_CONFIG.needsGuide[index];
+
+      // Atualizar abas laterais
+      needsNav.innerHTML = "";
+      TEFE_CONFIG.needsGuide.forEach((item, idx) => {
+        const isSelected = idx === index;
+        const tabBtn = document.createElement("button");
+        tabBtn.type = "button";
+        tabBtn.setAttribute("role", "tab");
+        tabBtn.setAttribute("aria-selected", isSelected ? "true" : "false");
+        tabBtn.className = isSelected
+          ? "btn-animate w-full rounded-2xl bg-tefeBlue text-white px-5 py-4 flex items-center justify-between gap-3 text-left shadow-md shadow-tefeBlue/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+          : "btn-animate w-full rounded-2xl bg-tefeSurface hover:bg-tefeBlueSoft border border-tefeBorder text-tefeInk px-5 py-4 flex items-center justify-between gap-3 text-left transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer";
+
+        tabBtn.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            <span class="font-mono text-sm font-extrabold ${isSelected ? "bg-white text-tefeBlue" : "bg-white text-tefeRed border border-tefeBorder"} w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+              ${item.code}
+            </span>
+            <span class="font-display font-bold text-base sm:text-lg leading-snug">
+              ${item.shortTitle}
+            </span>
+          </div>
+          <span aria-hidden="true" class="font-mono text-base font-bold ${isSelected ? "text-white" : "text-slate-400"}">
+            →
+          </span>
+        `;
+
+        tabBtn.addEventListener("click", () => renderNeedsPanel(idx));
+        needsNav.appendChild(tabBtn);
+      });
+
+      // Atualizar conteúdo do visor direito
+      activeBadgeEl.textContent = current.badge;
+      activeTitleEl.textContent = current.title;
+      activeDescEl.textContent = current.desc;
+
+      // Renderizar chips clicáveis em 1 toque
+      activeChipsEl.innerHTML = "";
+      current.quickItems.forEach((label) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "btn-animate rounded-full bg-white hover:bg-tefeRed border-2 border-tefeBorder hover:border-tefeRed text-tefeInk hover:text-white font-sans font-bold text-sm sm:text-base px-4 py-2.5 flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] cursor-pointer shadow-2xs";
+        chip.innerHTML = `<span>+ ${label}</span>`;
+        chip.addEventListener("click", () => {
+          if (label.toLowerCase().includes("foto da receita")) {
+            openRecipeWhatsApp();
+          } else {
+            sendPresetToCounter(label);
+          }
+        });
+        activeChipsEl.appendChild(chip);
+      });
+
+      btnPanelDirect.onclick = () => sendPresetToCounter(current.presetText);
+    }
+
+    renderNeedsPanel(0);
+
+    // Envio do Pedido Formatado para o WhatsApp (97) 99183-1303
+    document.getElementById("btn-send-order").addEventListener("click", () => {
+      const itemsText = orderItemsInput.value.trim();
+      const addressText = document.getElementById("customer-address").value.trim();
+
+      const lines = [
+        `Olá, *${TEFE_CONFIG.storeName}*! Vim pelo site e gostaria de atendimento:`,
+        `--------------------------------`,
+        `*Modalidade:* ${selectedMode}`,
+        itemsText ? `*Pedido:* ${itemsText}` : `*Pedido:* (Vou informar os itens ou enviar foto da receita)`,
+        selectedMode.startsWith("Entrega") && addressText ? `*Bairro/Endereço:* ${addressText}` : null,
+        `--------------------------------`,
+        `Aguardo retorno!`
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${TEFE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // Animação Ripple via JavaScript nos botões com .btn-animate
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest(".btn-animate");
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement("span");
+      ripple.className = "btn-ripple";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+
+      target.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    });
+
+    // Animação sutil de brilho nas bordas dos cards (rotação suave + destaque no cursor)
+    (function initCardBorderGlow() {
+      const glowCards = document.querySelectorAll(".glass-card, .glass-card-sm, .pro-card-sm");
+      if (!glowCards.length) return;
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let angle = 0;
+
+      if (!prefersReducedMotion) {
+        function animateBorders() {
+          angle = (angle + 0.35) % 360;
+          const value = `${angle.toFixed(1)}deg`;
+          glowCards.forEach((card) => {
+            card.style.setProperty("--glow-angle", value);
+          });
+          requestAnimationFrame(animateBorders);
+        }
+        requestAnimationFrame(animateBorders);
+      }
+
+      glowCards.forEach((card) => {
+        card.addEventListener("mousemove", (event) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--glow-x", `${event.clientX - rect.left}px`);
+          card.style.setProperty("--glow-y", `${event.clientY - rect.top}px`);
+          card.style.setProperty("--glow-spot", "0.32");
+        });
+
+        card.addEventListener("mouseleave", () => {
+          card.style.setProperty("--glow-spot", "0");
+        });
+      });
+    })();
+
+    // Carrossel contínuo com o que a Drogaria Tefé oferece
+    (function initStoreCarousel() {
+      const track = document.getElementById("tefe-carousel-track");
+      if (!track) return;
+
+      const carouselItems = [
+        { label: "Medicamentos & Genéricos", needIndex: 0 },
+        { label: "Envio de Receita 24h", needIndex: 0, isRecipe: true },
+        { label: "Fraldas & Linha Infantil", needIndex: 1 },
+        { label: "Leites & Fórmulas Infantis", needIndex: 1 },
+        { label: "Vitaminas & Imunidade", needIndex: 2 },
+        { label: "Suplementos & Energia", needIndex: 2 },
+        { label: "Perfumaria & Skincare", needIndex: 3 },
+        { label: "Protetor Solar & Higiene", needIndex: 3 },
+        { label: "Curativos & Primeiros Socorros", needIndex: 4 },
+        { label: "Delivery Rápido 24h em Tefé", needIndex: 0 }
+      ];
+
+      const loopItems = [...carouselItems, ...carouselItems];
+      loopItems.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "px-5 py-1.5 text-white font-display font-bold text-xs sm:text-sm tracking-wide whitespace-nowrap flex items-center gap-3 bg-transparent border-0 hover:opacity-80 transition-opacity cursor-pointer";
+        btn.style.minHeight = "auto";
+        btn.innerHTML = `<span class="w-2 h-2 rounded-full bg-tefeRed shrink-0" aria-hidden="true"></span><span>${item.label}</span>`;
+        btn.addEventListener("click", () => {
+          if (item.isRecipe) {
+            openRecipeWhatsApp();
+            return;
+          }
+          renderNeedsPanel(item.needIndex);
+          sendPresetToCounter(item.label);
+        });
+        track.appendChild(btn);
+      });
+    })();
+  </script>
+</body>
+</html>

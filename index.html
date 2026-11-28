@@ -105,29 +105,30 @@
       content: "";
       position: absolute;
       inset: 0;
+      z-index: 2;
       border-radius: inherit;
-      padding: 1.5px;
+      padding: 2px;
       background:
         radial-gradient(
-          220px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+          260px circle at var(--glow-x, 50%) var(--glow-y, 50%),
           rgba(25, 118, 210, var(--glow-spot, 0)),
-          rgba(229, 37, 33, calc(var(--glow-spot, 0) * 0.55)) 48%,
+          rgba(229, 37, 33, calc(var(--glow-spot, 0) * 0.65)) 48%,
           transparent 75%
         ),
         conic-gradient(
           from var(--glow-angle, 0deg),
-          rgba(25, 118, 210, 0.24),
-          transparent 28%,
-          rgba(229, 37, 33, 0.18) 54%,
-          transparent 82%,
-          rgba(25, 118, 210, 0.24)
+          rgba(25, 118, 210, 0.58),
+          transparent 24%,
+          rgba(229, 37, 33, 0.48) 52%,
+          transparent 76%,
+          rgba(25, 118, 210, 0.58)
         );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
       mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       mask-composite: exclude;
       pointer-events: none;
-      opacity: 0.78;
+      opacity: 0.85;
       transition: opacity 0.3s ease;
     }
 
@@ -1128,27 +1129,24 @@
       const glowCards = document.querySelectorAll(".glass-card, .glass-card-sm, .pro-card-sm");
       if (!glowCards.length) return;
 
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let angle = 0;
 
-      if (!prefersReducedMotion) {
-        function animateBorders() {
-          angle = (angle + 0.35) % 360;
-          const value = `${angle.toFixed(1)}deg`;
-          glowCards.forEach((card) => {
-            card.style.setProperty("--glow-angle", value);
-          });
-          requestAnimationFrame(animateBorders);
-        }
+      function animateBorders() {
+        angle = (angle + 0.75) % 360;
+        const value = `${angle.toFixed(1)}deg`;
+        glowCards.forEach((card) => {
+          card.style.setProperty("--glow-angle", value);
+        });
         requestAnimationFrame(animateBorders);
       }
+      requestAnimationFrame(animateBorders);
 
       glowCards.forEach((card) => {
         card.addEventListener("mousemove", (event) => {
           const rect = card.getBoundingClientRect();
           card.style.setProperty("--glow-x", `${event.clientX - rect.left}px`);
           card.style.setProperty("--glow-y", `${event.clientY - rect.top}px`);
-          card.style.setProperty("--glow-spot", "0.32");
+          card.style.setProperty("--glow-spot", "0.55");
         });
 
         card.addEventListener("mouseleave", () => {

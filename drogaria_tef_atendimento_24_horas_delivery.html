@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Drogaria Tefé — Sua saúde em 1º lugar | Atendimento 24h</title>
 
+  <!-- Preconnect & Preload para carregamento rápido -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preload" as="image" href="./assets/drogaria-tefe-fachada-16x9.jpg" fetchpriority="high">
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -234,11 +238,30 @@
     [data-reveal].is-visible {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
+      will-change: auto;
     }
 
-    /* Alvos de toque amplos (>= 52px) */
+    /* Alvos de toque amplos (>= 52px) e remoção de atraso de toque no mobile */
     button, input, textarea, a.touch-btn {
       min-height: 52px;
+      touch-action: manipulation;
+    }
+
+    /* Otimização de GPU no mobile: blur mais leve mantendo o mesmo visual */
+    @media (max-width: 767px) {
+      .glass-header,
+      .glass-card,
+      .glass-card-sm,
+      .glass-mobile-bar {
+        backdrop-filter: blur(10px) saturate(140%);
+        -webkit-backdrop-filter: blur(10px) saturate(140%);
+      }
+    }
+
+    /* Renderização sob demanda para seções abaixo da dobra */
+    .perf-section {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 520px;
     }
   </style>
 </head>
@@ -586,7 +609,7 @@
   <!-- =========================================================================
        4. GUIA INTERATIVO DE ATENDIMENTO 24H (ESTILO PAINEL DE NECESSIDADES)
        ========================================================================= -->
-  <section id="categorias" class="bg-white border-b border-tefeBorder py-14 sm:py-16">
+  <section id="categorias" class="perf-section bg-white border-b border-tefeBorder py-14 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       
       <!-- Cabeçalho Assimétrico -->
@@ -667,7 +690,7 @@
   <!-- =========================================================================
        5. POR QUE ESCOLHER A DROGARIA TEFÉ
        ========================================================================= -->
-  <section class="bg-tefeSurface border-b border-tefeBorder py-14">
+  <section class="perf-section bg-tefeSurface border-b border-tefeBorder py-14">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div data-reveal="up" class="max-w-2xl mb-10">
         <span class="font-mono text-xs uppercase tracking-[0.2em] text-tefeRed font-bold block mb-2">
@@ -717,7 +740,7 @@
   <!-- =========================================================================
        5.5. AVALIAÇÕES DO GOOGLE
        ========================================================================= -->
-  <section id="avaliacoes-google" class="bg-white border-b border-tefeBorder py-14">
+  <section id="avaliacoes-google" class="perf-section bg-white border-b border-tefeBorder py-14">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div data-reveal="up" class="glass-card rounded-[28px] sm:rounded-[38px] p-6 sm:p-10 border border-tefeBorder">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-tefeBorder">
@@ -806,7 +829,7 @@
   <!-- =========================================================================
        6. CANAIS OFICIAIS & RODAPÉ (TELEFONES REAIS DA LOGO)
        ========================================================================= -->
-  <footer id="contato-tefe" class="bg-tefeSurface py-14">
+  <footer id="contato-tefe" class="perf-section bg-tefeSurface py-14">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <div data-reveal="up" class="glass-card rounded-[28px] sm:rounded-[38px] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         
@@ -1147,32 +1170,56 @@
       ripple.addEventListener("animationend", () => ripple.remove());
     });
 
-    // Animação sutil de brilho nas bordas dos cards (rotação suave + destaque no cursor)
+    // Animação sutil de brilho nas bordas dos cards (mesmo efeito no mobile e PC, otimizado só para cards visíveis)
     (function initCardBorderGlow() {
       const glowCards = document.querySelectorAll(".glass-card, .glass-card-sm, .pro-card-sm");
       if (!glowCards.length) return;
 
-      let angle = 0;
+      const visibleCards = new Set();
+      if ("IntersectionObserver" in window) {
+        const visObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                visibleCards.add(entry.target);
+              } else {
+                visibleCards.delete(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01 }
+        );
+        glowCards.forEach((card) => visObserver.observe(card));
+      } else {
+        glowCards.forEach((card) => visibleCards.add(card));
+      }
 
-      function animateBorders() {
-        angle = (angle + 0.75) % 360;
-        const value = `${angle.toFixed(1)}deg`;
-        glowCards.forEach((card) => {
-          card.style.setProperty("--glow-angle", value);
-        });
+      let angle = 0;
+      let lastTick = 0;
+
+      function animateBorders(now) {
+        if (!document.hidden && now - lastTick >= 33) {
+          lastTick = now;
+          angle = (angle + 1.3) % 360;
+          const value = `${angle.toFixed(1)}deg`;
+          visibleCards.forEach((card) => {
+            card.style.setProperty("--glow-angle", value);
+          });
+        }
         requestAnimationFrame(animateBorders);
       }
       requestAnimationFrame(animateBorders);
 
       glowCards.forEach((card) => {
-        card.addEventListener("mousemove", (event) => {
+        card.addEventListener("pointermove", (event) => {
+          if (event.pointerType === "touch") return;
           const rect = card.getBoundingClientRect();
           card.style.setProperty("--glow-x", `${event.clientX - rect.left}px`);
           card.style.setProperty("--glow-y", `${event.clientY - rect.top}px`);
           card.style.setProperty("--glow-spot", "0.55");
         });
 
-        card.addEventListener("mouseleave", () => {
+        card.addEventListener("pointerleave", () => {
           card.style.setProperty("--glow-spot", "0");
         });
       });
@@ -1242,6 +1289,13 @@
 
       revealEls.forEach((el) => observer.observe(el));
     })();
+
+    // Service Worker para memória cache e abertura instantânea em visitas futuras
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>

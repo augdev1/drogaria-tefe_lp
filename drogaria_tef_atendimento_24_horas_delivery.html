@@ -213,6 +213,29 @@
       }
     }
 
+    /* Animação moderna de Slide-Reveal ao rolar a página */
+    [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0) scale(0.985);
+      transition:
+        opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    [data-reveal="left"] {
+      transform: translate3d(-26px, 14px, 0) scale(0.985);
+    }
+
+    [data-reveal="right"] {
+      transform: translate3d(26px, 14px, 0) scale(0.985);
+    }
+
+    [data-reveal].is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
     /* Alvos de toque amplos (>= 52px) */
     button, input, textarea, a.touch-btn {
       min-height: 52px;
@@ -567,7 +590,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       
       <!-- Cabeçalho Assimétrico -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-tefeBorder">
+      <div data-reveal="up" class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-8 border-b border-tefeBorder">
         <div class="max-w-2xl">
           <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.18em] text-tefeRed bg-tefeRedSoft px-3.5 py-1.5 rounded-full mb-3">
             <span>GUIA RÁPIDO DE FARMÁCIA • 24 HORAS</span>
@@ -585,12 +608,12 @@
       <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         
         <!-- Coluna Esquerda: Seletor Vertical de Necessidades -->
-        <div id="needs-nav" role="tablist" aria-label="Áreas de atendimento" class="lg:col-span-5 flex flex-col gap-2.5">
+        <div id="needs-nav" data-reveal="left" role="tablist" aria-label="Áreas de atendimento" class="lg:col-span-5 flex flex-col gap-2.5">
           <!-- Renderizado via JavaScript -->
         </div>
 
         <!-- Coluna Direita: Visor de Itens Rápidos & Atalho Direto -->
-        <div class="lg:col-span-7 bg-tefeSurface rounded-3xl border-2 border-tefeBlue/20 p-6 sm:p-8 flex flex-col justify-between pro-card-sm">
+        <div data-reveal="right" data-reveal-delay="120" class="lg:col-span-7 bg-tefeSurface rounded-3xl border-2 border-tefeBlue/20 p-6 sm:p-8 flex flex-col justify-between pro-card-sm">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-tefeBorder">
               <span id="active-need-badge" class="font-mono text-xs font-bold uppercase tracking-wider bg-tefeBlue text-white px-3.5 py-1 rounded-full">
@@ -646,7 +669,7 @@
        ========================================================================= -->
   <section class="bg-tefeSurface border-b border-tefeBorder py-14">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="max-w-2xl mb-10">
+      <div data-reveal="up" class="max-w-2xl mb-10">
         <span class="font-mono text-xs uppercase tracking-[0.2em] text-tefeRed font-bold block mb-2">
           SUA SAÚDE EM 1º LUGAR
         </span>
@@ -656,7 +679,7 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <div class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
+        <div data-reveal="up" data-reveal-delay="0" class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
           <span class="inline-block font-mono text-xs font-bold text-tefeRed bg-tefeRedSoft px-3 py-1 rounded-full mb-3">01 / PLANTÃO 24H</span>
           <h3 class="font-display text-xl font-bold text-tefeInk mb-2">Sempre aberta</h3>
           <p class="text-base text-slate-600">
@@ -664,7 +687,7 @@
           </p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
+        <div data-reveal="up" data-reveal-delay="90" class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
           <span class="inline-block font-mono text-xs font-bold text-tefeBlue bg-tefeBlueSoft px-3 py-1 rounded-full mb-3">02 / DELIVERY ÁGIL</span>
           <h3 class="font-display text-xl font-bold text-tefeInk mb-2">Entrega no seu endereço</h3>
           <p class="text-base text-slate-600">
@@ -672,7 +695,7 @@
           </p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
+        <div data-reveal="up" data-reveal-delay="180" class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
           <span class="inline-block font-mono text-xs font-bold text-tefeRed bg-tefeRedSoft px-3 py-1 rounded-full mb-3">03 / RECEITA FÁCIL</span>
           <h3 class="font-display text-xl font-bold text-tefeInk mb-2">Orçamento por foto</h3>
           <p class="text-base text-slate-600">
@@ -680,7 +703,7 @@
           </p>
         </div>
 
-        <div class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
+        <div data-reveal="up" data-reveal-delay="270" class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
           <span class="inline-block font-mono text-xs font-bold text-tefeBlue bg-tefeBlueSoft px-3 py-1 rounded-full mb-3">04 / ESTOQUE COMPLETO</span>
           <h3 class="font-display text-xl font-bold text-tefeInk mb-2">Genéricos & Perfumaria</h3>
           <p class="text-base text-slate-600">
@@ -696,7 +719,7 @@
        ========================================================================= -->
   <section id="avaliacoes-google" class="bg-white border-b border-tefeBorder py-14">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="glass-card rounded-[28px] sm:rounded-[38px] p-6 sm:p-10 border border-tefeBorder">
+      <div data-reveal="up" class="glass-card rounded-[28px] sm:rounded-[38px] p-6 sm:p-10 border border-tefeBorder">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-tefeBorder">
           <div>
             <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider bg-tefeBlueSoft text-tefeBlue px-3.5 py-1.5 rounded-full mb-3">
@@ -731,7 +754,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
-          <article class="glass-card-sm rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <article data-reveal="up" data-reveal-delay="0" class="glass-card-sm rounded-2xl p-5 flex flex-col justify-between gap-4">
             <div class="space-y-2.5">
               <div class="flex items-center gap-1 text-amber-500 text-base" aria-label="5 estrelas">
                 <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
@@ -746,7 +769,7 @@
             </div>
           </article>
 
-          <article class="glass-card-sm rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <article data-reveal="up" data-reveal-delay="100" class="glass-card-sm rounded-2xl p-5 flex flex-col justify-between gap-4">
             <div class="space-y-2.5">
               <div class="flex items-center gap-1 text-amber-500 text-base" aria-label="5 estrelas">
                 <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
@@ -761,7 +784,7 @@
             </div>
           </article>
 
-          <article class="glass-card-sm rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <article data-reveal="up" data-reveal-delay="200" class="glass-card-sm rounded-2xl p-5 flex flex-col justify-between gap-4">
             <div class="space-y-2.5">
               <div class="flex items-center gap-1 text-amber-500 text-base" aria-label="5 estrelas">
                 <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
@@ -785,7 +808,7 @@
        ========================================================================= -->
   <footer id="contato-tefe" class="bg-tefeSurface py-14">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="glass-card rounded-[28px] sm:rounded-[38px] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div data-reveal="up" class="glass-card rounded-[28px] sm:rounded-[38px] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         
         <!-- Marca e Slogan -->
         <div class="lg:col-span-5 space-y-2">
@@ -1190,6 +1213,34 @@
         });
         track.appendChild(btn);
       });
+    })();
+
+    // Efeito moderno de Slide-Reveal ao rolar a página
+    (function initScrollReveal() {
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      if (!revealEls.length) return;
+
+      if (!("IntersectionObserver" in window)) {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const delay = entry.target.getAttribute("data-reveal-delay");
+            if (delay) {
+              entry.target.style.transitionDelay = `${delay}ms`;
+            }
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
     })();
   </script>
 </body>

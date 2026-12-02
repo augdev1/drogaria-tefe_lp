@@ -91,7 +91,10 @@ def eval_whatsapp_presets() -> tuple[bool, str]:
     redundant = [p for p in presets if "Olá!" in p]
     if redundant:
         return False, f"Redundant greeting inside presetText: {redundant}"
-    return True, f"{len(presets)} category presets + recipe/carousel/order handlers verified"
+    forbidden = [term for term in ("delivery", "motoboy") if term in html.lower()]
+    if forbidden:
+        return False, f"Forbidden delivery terms found in HTML: {forbidden}"
+    return True, f"{len(presets)} category presets + Balcão/Janelinha pickup handlers verified"
 
 
 def eval_ui_and_animations() -> tuple[bool, str]:

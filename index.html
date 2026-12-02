@@ -26,7 +26,7 @@
             tefeBlue: '#1976D2',      // Azul oficial da cápsula e cabeça do mascote
             tefeBlueDark: '#115293',  // Azul profundo para hover e contraste
             tefeBlueSoft: '#EFF6FF',  // Fundo azul claro suave
-            tefeRed: '#E52521',       // Vermelho oficial da cápsula, 24h e motoboy
+            tefeRed: '#E52521',       // Vermelho oficial da cápsula e plantão 24h
             tefeRedDark: '#B91C1C',   // Vermelho escuro para hover
             tefeRedSoft: '#FEF2F2',   // Fundo rosado suave
             tefeInk: '#0F172A',       // Texto escuro de alto contraste
@@ -352,13 +352,13 @@
         </a>
       </nav>
 
-      <!-- Direita: Apenas 2 Ações Rápidas (Pedir Delivery + Localização escrita) -->
+      <!-- Direita: Apenas 2 Ações Rápidas (Consultar / Reservar + Localização escrita) -->
       <div class="flex items-center gap-2 w-full lg:w-auto shrink-0">
         <a
           href="#balcao-24h"
           class="btn-animate flex-1 lg:flex-initial touch-btn rounded-full bg-tefeRed hover:bg-tefeRedDark text-white font-display font-bold uppercase tracking-wider text-xs px-4 sm:px-5 flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
         >
-          <span>Pedir Delivery</span>
+          <span>Consultar / Reservar</span>
           <span aria-hidden="true">→</span>
         </a>
         <a
@@ -388,7 +388,7 @@
         <!-- Coluna Esquerda: Card Glassmórfico Bem Definido (Proposta 24h & Telefones) -->
         <div class="lg:col-span-6 glass-card rounded-[28px] sm:rounded-[38px] p-6 sm:p-8">
           <div class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.14em] bg-tefeRed text-white px-4 py-1.5 rounded-full shadow-sm mb-5">
-            <span>🕒 ABERTA 24 HORAS • DELIVERY RÁPIDO</span>
+            <span>🕒 PLANTÃO 24 HORAS • BALCÃO E JANELINHA</span>
           </div>
 
           <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-[1.13] tracking-tight text-tefeInk mb-4">
@@ -396,7 +396,7 @@
           </h1>
 
           <p class="text-base sm:text-lg text-slate-700 font-medium leading-relaxed mb-6">
-            Precisa de medicamentos, genéricos, fraldas ou perfumaria agora? Faça seu pedido pelo WhatsApp ou envie a foto da sua receita com entrega rápida 24h.
+            Atendimento presencial no balcão durante o dia e plantão 24h pela janelinha na madrugada (até às 7h). Consulte a disponibilidade pelo WhatsApp e passe para retirar sem demora.
           </p>
 
           <!-- Cartão de Contatos Oficiais da Logo (Fundo Branco Sólido para Máxima Leitura) -->
@@ -404,7 +404,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <span class="font-mono text-xs font-bold uppercase tracking-wider text-tefeRed block">
-                  WHATSAPP DELIVERY 24H
+                  WHATSAPP ATENDIMENTO 24H
                 </span>
                 <a href="https://wa.me/5597991831303" target="_blank" rel="noopener noreferrer" class="font-display font-extrabold text-xl text-tefeInk hover:text-tefeRed transition">
                   (97) 99183-1303
@@ -461,25 +461,24 @@
 
           <div class="p-3 sm:p-4 pt-5 space-y-4">
             
-            <!-- Passo 1: Toggle Segmentado em Pílula Única com Ícones -->
+            <!-- Passo 1: Toggle Segmentado em Pílula Única com Ícones (Balcão Dia / Janelinha Madrugada até 7h) -->
             <div>
               <label class="block font-display font-bold text-sm text-tefeInk mb-2">
-                1. Como deseja receber?
+                1. Como deseja retirar no local?
               </label>
               <div class="grid grid-cols-2 gap-1 bg-slate-100/90 border border-tefeBorder/80 rounded-full p-1">
-                <button type="button" data-mode="Entrega Motoboy (Delivery 24h)" class="btn-animate mode-pill mode-active rounded-full bg-transparent text-tefeInk font-display font-bold text-xs sm:text-sm px-3 sm:px-4 py-2.5 flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer">
-                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="5.5" cy="17.5" r="2.5"/>
-                    <circle cx="18.5" cy="17.5" r="2.5"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 17.5h6l2.5-6.5H13l-1.5-3H8m7 3h3l1.5 4M5.5 15V9.5h3"/>
-                  </svg>
-                  <span>Delivery 24h</span>
-                </button>
-                <button type="button" data-mode="Retirar no Balcão" class="btn-animate mode-pill rounded-full bg-transparent hover:text-tefeBlue text-tefeInk font-display font-bold text-xs sm:text-sm px-3 sm:px-4 py-2.5 flex items-center justify-center gap-2 transition-all duration-200 cursor-pointer">
+                <button type="button" data-mode="Retirar no Balcão (Dia)" class="btn-animate mode-pill mode-active rounded-full bg-transparent text-tefeInk font-display font-bold text-xs sm:text-sm px-2.5 sm:px-4 py-2.5 flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer">
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 9l1.5-4.5h15L21 9M3 9v10a1 1 0 001 1h16a1 1 0 001-1V9M3 9a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0M9 20v-5h6v5"/>
                   </svg>
-                  <span>Retirar na Loja</span>
+                  <span class="truncate">Retirar no Balcão (Dia)</span>
+                </button>
+                <button type="button" data-mode="Retirar na Janelinha 24h (Madrugada até 7h)" class="btn-animate mode-pill rounded-full bg-transparent hover:text-tefeBlue text-tefeInk font-display font-bold text-xs sm:text-sm px-2.5 sm:px-4 py-2.5 flex items-center justify-center gap-1.5 transition-all duration-200 cursor-pointer">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
+                  </svg>
+                  <span class="truncate">Janelinha 24h (até 7h)</span>
                 </button>
               </div>
             </div>
@@ -540,28 +539,7 @@
               </div>
             </div>
 
-            <!-- Passo 3: Bairro / Endereço com Ícone -->
-            <div id="address-wrapper">
-              <label for="customer-address" class="block font-display font-bold text-sm text-tefeInk mb-2">
-                3. Seu bairro ou endereço <span class="font-sans font-normal text-slate-500">(opcional)</span>
-              </label>
-              <div class="relative">
-                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-tefeBlue pointer-events-none" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </span>
-                <input
-                  id="customer-address"
-                  type="text"
-                  placeholder="Seu endereço para entrega"
-                  class="w-full rounded-2xl border border-tefeBorder bg-white/95 focus:bg-white focus:border-tefeBlue focus:ring-2 focus:ring-tefeBlue/15 text-tefeInk text-sm sm:text-base pl-11 pr-4 py-3 focus:outline-none transition"
-                />
-              </div>
-            </div>
-
-            <!-- Barra Compacta de Pagamento (Ícone Pix) & Entrega Rápida (Ícone Raio) -->
+            <!-- Barra Compacta de Pagamento (Ícone Pix) & Retirada Rápida (Ícone Raio) -->
             <div class="rounded-full bg-white/85 border border-tefeBorder/90 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-tefeInk shadow-2xs">
               <div class="flex items-center gap-2">
                 <!-- Ícone Pix Oficial -->
@@ -571,11 +549,11 @@
                 <span>Pix • Cartão • Dinheiro</span>
               </div>
               <div class="flex items-center gap-1.5 font-display font-bold text-tefeInk">
-                <!-- Ícone Raio Entrega Rápida -->
+                <!-- Ícone Raio Retirada Rápida -->
                 <svg class="w-4 h-4 shrink-0 text-tefeRed" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
                 </svg>
-                <span>Entrega rápida</span>
+                <span>Retirada rápida no local</span>
               </div>
             </div>
 
@@ -588,7 +566,7 @@
               <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125 0-1.484.781-2.219 1.063-2.516.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.313.516-.156.172-.328.391-.469.531-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.234.219-.313.422-.266.719-.156.297.109 1.875.891 2.188 1.047.313.156.516.234.594.359.078.125.078.734-.172 1.438z"/>
               </svg>
-              <span>Enviar Pedido no WhatsApp</span>
+              <span>Consultar e Reservar no WhatsApp</span>
               <span aria-hidden="true">→</span>
             </button>
 
@@ -698,24 +676,24 @@
           SUA SAÚDE EM 1º LUGAR
         </span>
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-tefeInk leading-tight">
-          Plantão 24h, entrega rápida e atendimento de confiança
+          Plantão 24h, retirada rápida e atendimento de confiança
         </h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <div data-reveal="up" data-reveal-delay="0" class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
           <span class="inline-block font-mono text-xs font-bold text-tefeRed bg-tefeRedSoft px-3 py-1 rounded-full mb-3">01 / PLANTÃO 24H</span>
-          <h3 class="font-display text-xl font-bold text-tefeInk mb-2">Sempre aberta</h3>
+          <h3 class="font-display text-xl font-bold text-tefeInk mb-2">Balcão &amp; Janelinha</h3>
           <p class="text-base text-slate-600">
-            Atendimento ininterrupto dia e noite, inclusive finais de semana e feriados para emergências.
+            Atendimento presencial no balcão durante o dia e pela janelinha 24h durante a madrugada até às 7h.
           </p>
         </div>
 
         <div data-reveal="up" data-reveal-delay="90" class="bg-white rounded-2xl border border-tefeBorder p-6 pro-card-sm">
-          <span class="inline-block font-mono text-xs font-bold text-tefeBlue bg-tefeBlueSoft px-3 py-1 rounded-full mb-3">02 / DELIVERY ÁGIL</span>
-          <h3 class="font-display text-xl font-bold text-tefeInk mb-2">Entrega no seu endereço</h3>
+          <span class="inline-block font-mono text-xs font-bold text-tefeBlue bg-tefeBlueSoft px-3 py-1 rounded-full mb-3">02 / RETIRADA RÁPIDA</span>
+          <h3 class="font-display text-xl font-bold text-tefeInk mb-2">Separado para você</h3>
           <p class="text-base text-slate-600">
-            Motoboys prontos para levar seu medicamento com rapidez e cuidado onde você estiver.
+            Consulte pelo WhatsApp e passe para retirar rapidamente no balcão ou na janelinha da madrugada.
           </p>
         </div>
 
@@ -784,7 +762,7 @@
                 <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
               </div>
               <p class="text-sm sm:text-base text-tefeInk leading-relaxed">
-                "Atendimento 24 horas que salva nas emergências. Mandei a receita pelo WhatsApp e o motoboy chegou bem rápido."
+                "Atendimento 24 horas que salva nas emergências. Mandei a receita pelo WhatsApp e já deixaram separado para eu retirar na janelinha."
               </p>
             </div>
             <div class="flex items-center justify-between pt-3 border-t border-tefeBorder text-xs font-mono font-bold text-slate-500">
@@ -814,7 +792,7 @@
                 <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
               </div>
               <p class="text-sm sm:text-base text-tefeInk leading-relaxed">
-                "Praticidade enorme para pedir pelo WhatsApp e pagar no Pix ou cartão na entrega. Super recomendo em Tefé."
+                "Praticidade enorme para consultar pelo WhatsApp e já passar no balcão só para retirar e pagar no Pix ou cartão. Super recomendo em Tefé."
               </p>
             </div>
             <div class="flex items-center justify-between pt-3 border-t border-tefeBorder text-xs font-mono font-bold text-slate-500">
@@ -846,7 +824,7 @@
             Sua saúde em 1º lugar
           </p>
           <p class="text-base text-slate-600">
-            Medicamentos, genéricos, linha infantil e perfumaria com entrega rápida 24 horas.
+            Atendimento presencial no balcão durante o dia e plantão 24h pela janelinha durante a madrugada até às 7h.
           </p>
         </div>
 
@@ -895,7 +873,7 @@
 
       <div class="mt-8 pt-6 border-t border-tefeBorder flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left font-sans text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-600">
         <span>DROGARIA TEFÉ • SUA SAÚDE EM 1º LUGAR</span>
-        <span class="text-tefeRed">PLANTÃO 24 HORAS • DELIVERY (97) 99183-1303</span>
+        <span class="text-tefeRed">PLANTÃO 24 HORAS • BALCÃO E JANELINHA (97) 99183-1303</span>
       </div>
     </div>
   </footer>
@@ -959,7 +937,7 @@
           shortTitle: "Bebê, Fraldas & Infantil",
           badge: "02 • LINHA INFANTIL COMPLETA",
           title: "Cuidados com Bebê, Fraldas & Leites",
-          desc: "Tudo para o conforto do seu filho a qualquer hora do dia ou da madrugada, com entrega rápida na sua casa.",
+          desc: "Tudo para o conforto do seu filho a qualquer hora do dia ou da madrugada, com retirada rápida no balcão ou na janelinha até 7h.",
           presetText: "Linha infantil: ",
           quickItems: [
             "Fraldas descartáveis",
@@ -1017,17 +995,15 @@
       ]
     };
 
-    // Alternância Delivery vs Retirada no Balcão
-    let selectedMode = "Entrega Motoboy (Delivery 24h)";
+    // Alternância Retirada no Balcão (Dia) vs Janelinha 24h (Madrugada até 7h)
+    let selectedMode = "Retirar no Balcão (Dia)";
     const modeButtons = document.querySelectorAll(".mode-pill");
-    const addressWrapper = document.getElementById("address-wrapper");
 
     modeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         modeButtons.forEach((b) => b.classList.remove("mode-active"));
         btn.classList.add("mode-active");
         selectedMode = btn.getAttribute("data-mode");
-        addressWrapper.style.display = selectedMode.startsWith("Retirar") ? "none" : "block";
       });
     });
 
@@ -1134,20 +1110,18 @@
 
     renderNeedsPanel(0);
 
-    // Envio do Pedido Formatado para o WhatsApp (97) 99183-1303
+    // Envio de Consulta / Reserva para Retirada no WhatsApp (97) 99183-1303
     document.getElementById("btn-send-order").addEventListener("click", () => {
       const itemsText = orderItemsInput.value.trim();
-      const addressText = document.getElementById("customer-address").value.trim();
 
       const lines = [
-        `Olá, *${TEFE_CONFIG.storeName}*! Vim pelo site e gostaria de atendimento:`,
+        `Olá, *${TEFE_CONFIG.storeName}*! Vim pelo site e gostaria de consultar disponibilidade para deixar separado para retirada:`,
         `--------------------------------`,
-        `*Modalidade:* ${selectedMode}`,
-        itemsText ? `*Pedido:* ${itemsText}` : `*Pedido:* (Vou informar os itens ou enviar foto da receita)`,
-        selectedMode.startsWith("Entrega") && addressText ? `*Bairro/Endereço:* ${addressText}` : null,
+        `*Atendimento:* ${selectedMode}`,
+        itemsText ? `*Itens / Consulta:* ${itemsText}` : `*Itens / Consulta:* (Vou informar os itens ou enviar foto da receita)`,
         `--------------------------------`,
-        `Aguardo retorno!`
-      ].filter(Boolean);
+        `Aguardo confirmação para passar e retirar!`
+      ];
 
       const url = `https://wa.me/${TEFE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
       window.open(url, "_blank", "noopener,noreferrer");
@@ -1241,7 +1215,7 @@
         { label: "Perfumaria & Skincare", needIndex: 3 },
         { label: "Protetor Solar & Higiene", needIndex: 3 },
         { label: "Curativos & Primeiros Socorros", needIndex: 4 },
-        { label: "Delivery Rápido 24h em Tefé", needIndex: 0 }
+        { label: "Janelinha 24h até às 7h", needIndex: 0 }
       ];
 
       const loopItems = [...carouselItems, ...carouselItems];
